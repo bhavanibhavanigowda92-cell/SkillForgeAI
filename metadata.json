@@ -1,0 +1,6 @@
+{
+  "name": "SkillForge AI",
+  "description": "Discover Your Skills. Build Your Future. An intelligent student skill development platform for engineering students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

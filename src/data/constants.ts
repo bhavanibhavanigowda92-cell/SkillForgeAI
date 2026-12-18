@@ -1,0 +1,62 @@
+export const ENGINEERING_BRANCHES = [
+  'Computer Science & Engineering (CSE)',
+  'Artificial Intelligence & Machine Learning (AI/ML)',
+  'Information Technology (IT)',
+  'Electronics & Communication (ECE)',
+  'Electrical & Electronics (EEE)',
+  'Mechanical Engineering',
+  'Civil Engineering',
+  'Data Science & Engineering',
+  'Cybersecurity & Cloud Computing',
+];
+
+export const COMMON_TECH_SKILLS = [
+  'Data Structures & Algorithms',
+  'Object-Oriented Programming',
+  'Web Development',
+  'REST APIs',
+  'SQL & Relational Databases',
+  'NoSQL Databases',
+  'Git & GitHub',
+  'Linux & Shell Scripting',
+  'Docker & Containers',
+  'Cloud Computing (AWS / GCP)',
+  'Machine Learning',
+  'Deep Learning',
+  'Cybersecurity Fundamentals',
+  'Computer Networks',
+  'Operating Systems',
+  'Embedded Systems & IoT',
+  'MATLAB & Simulation',
+  'CAD / SolidWorks',
+];
+
+export const PROGRAMMING_LANGUAGES = [
+  'Python',
+  'C',
+  'C++',
+  'Java',
+  'JavaScript',
+  'TypeScript',
+  'SQL',
+  'Go',
+  'Rust',
+  'Kotlin',
+  'Dart',
+  'MATLAB',
+];
+
+export const QUIZ_SUBJECTS = [
+  'Data Structures & Algorithms',
+  'Database Management Systems (DBMS)',
+  'Operating Systems',
+  'Computer Networks',
+  'Object-Oriented Programming',
+  'Web Engineering & REST APIs',
+  'Machine Learning Foundations',
+  'Cybersecurity Fundamentals',
+  'Cloud Computing & DevOps',
+  'System Design Basics',
+  'Digital Electronics & Microcontrollers',
+  'Software Engineering & Testing',
+];

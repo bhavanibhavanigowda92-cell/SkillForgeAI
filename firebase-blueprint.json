@@ -1,0 +1,499 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private engineering student account profile owned strictly by the authenticated student UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID matching the document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student"],
+          "description": "Immutable student-only role identifier."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Student full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Student registered email address."
+        },
+        "college": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150,
+          "description": "Engineering college or university name."
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Engineering branch."
+        },
+        "semester": {
+          "type": "integer",
+          "description": "Current semester (1 to 8)."
+        },
+        "usn": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional University Seat Number."
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of current technical skills (max 40)."
+        },
+        "programmingLanguages": {
+          "type": "array",
+          "description": "List of programming languages known (max 30)."
+        },
+        "interests": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Student technical interests."
+        },
+        "careerGoal": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Student target career goal."
+        },
+        "knowledgeLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"],
+          "description": "Self-assessed current knowledge level."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "role",
+        "name",
+        "email",
+        "college",
+        "branch",
+        "semester",
+        "skills",
+        "programmingLanguages",
+        "interests",
+        "careerGoal",
+        "knowledgeLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SkillAssessment": {
+      "title": "SkillAssessment",
+      "description": "Gemini AI skill gap analysis owned by the student.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "overallReadinessScore": {
+          "type": "integer"
+        },
+        "readinessLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "executiveSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "strengths": { "type": "array" },
+        "weaknesses": { "type": "array" },
+        "skillGaps": { "type": "array" },
+        "recommendedTechnologies": { "type": "array" },
+        "improvementSuggestions": { "type": "array" },
+        "skillProficiencies": { "type": "array" },
+        "immediateNextSteps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "overallReadinessScore",
+        "readinessLabel",
+        "executiveSummary",
+        "strengths",
+        "weaknesses",
+        "skillGaps",
+        "recommendedTechnologies",
+        "improvementSuggestions",
+        "skillProficiencies",
+        "immediateNextSteps",
+        "createdAt"
+      ]
+    },
+    "LearningRoadmap": {
+      "title": "LearningRoadmap",
+      "description": "Personalized 30-day learning roadmap with daily completion status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roadmapTitle": { "type": "string", "maxLength": 200 },
+        "overview": { "type": "string", "maxLength": 1500 },
+        "targetRole": { "type": "string", "maxLength": 150 },
+        "dailyHours": { "type": "integer" },
+        "completedCount": { "type": "integer" },
+        "days": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "roadmapTitle",
+        "overview",
+        "targetRole",
+        "dailyHours",
+        "completedCount",
+        "days",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Evaluated 5-question Gemini AI quiz attempt and explanations.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizTitle": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "programmingLanguage": { "type": "string", "maxLength": 80 },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "answers": { "type": "array" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "quizTitle",
+        "subject",
+        "programmingLanguage",
+        "difficulty",
+        "score",
+        "totalQuestions",
+        "percentage",
+        "answers",
+        "questions",
+        "createdAt"
+      ]
+    },
+    "StudentProgress": {
+      "title": "StudentProgress",
+      "description": "Progress summary record stored under students/{uid}/progress/{progressId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedDays": { "type": "integer" },
+        "totalDays": { "type": "integer" },
+        "overallPercentage": { "type": "integer" },
+        "studyMinutesLogged": { "type": "integer" },
+        "quizzesCompleted": { "type": "integer" },
+        "avgQuizScore": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "completedDays",
+        "totalDays",
+        "overallPercentage",
+        "studyMinutesLogged",
+        "quizzesCompleted",
+        "avgQuizScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareerRecommendationBatch": {
+      "title": "CareerRecommendationBatch",
+      "description": "Gemini AI career recommendations saved for the authenticated student.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recommendations": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "recommendations", "createdAt"]
+    },
+    "CodingSession": {
+      "title": "CodingSession",
+      "description": "AI Coding Mentor review session owned by the authenticated student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "language": { "type": "string", "enum": ["C", "C++", "Java", "Python", "JavaScript"] },
+        "code": { "type": "string", "maxLength": 12000 },
+        "goal": { "type": "string", "maxLength": 400 },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "timeComplexity": { "type": "string", "maxLength": 120 },
+        "spaceComplexity": { "type": "string", "maxLength": 120 },
+        "errorsFound": { "type": "array" },
+        "lineByLineExplanation": { "type": "array" },
+        "correctedCode": { "type": "string", "maxLength": 12000 },
+        "beginnerExample": { "type": "object" },
+        "nextTips": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "language",
+        "code",
+        "goal",
+        "summary",
+        "timeComplexity",
+        "spaceComplexity",
+        "errorsFound",
+        "lineByLineExplanation",
+        "correctedCode",
+        "beginnerExample",
+        "nextTips",
+        "createdAt"
+      ]
+    },
+    "ProjectIdeaBatch": {
+      "title": "ProjectIdeaBatch",
+      "description": "Generated engineering mini-project or major-project ideas saved for the student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectType": { "type": "string", "enum": ["Mini-Project", "Major-Project"] },
+        "domain": { "type": "string", "maxLength": 150 },
+        "ideas": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "projectType", "domain", "ideas", "createdAt"]
+    },
+    "MockInterviewSession": {
+      "title": "MockInterviewSession",
+      "description": "Evaluated technical/HR mock interview session owned by the student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetRole": { "type": "string", "maxLength": 150 },
+        "interviewType": { "type": "string", "enum": ["Technical", "HR", "Mixed"] },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "overallScore": { "type": "integer" },
+        "readinessLevel": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "strengths": { "type": "array" },
+        "weakAreas": { "type": "array" },
+        "entries": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "targetRole",
+        "interviewType",
+        "difficulty",
+        "overallScore",
+        "readinessLevel",
+        "summary",
+        "strengths",
+        "weakAreas",
+        "entries",
+        "createdAt"
+      ]
+    },
+    "EnglishCoachSession": {
+      "title": "EnglishCoachSession",
+      "description": "Daily English practice, grammar correction, or interview communication coaching record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["grammar", "daily", "interview"] },
+        "promptUsed": { "type": "string", "maxLength": 600 },
+        "studentInput": { "type": "string", "maxLength": 4000 },
+        "score": { "type": "integer" },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "improvedText": { "type": "string", "maxLength": 4000 },
+        "corrections": { "type": "array" },
+        "vocabulary": { "type": "array" },
+        "suggestions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "mode",
+        "promptUsed",
+        "studentInput",
+        "score",
+        "summary",
+        "improvedText",
+        "corrections",
+        "vocabulary",
+        "suggestions",
+        "createdAt"
+      ]
+    },
+    "StudentAchievements": {
+      "title": "StudentAchievements",
+      "description": "Student-owned learning streaks, daily active dates, milestones, and unlocked achievement badges.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "maxLength": 16 },
+        "activeDates": { "type": "array" },
+        "unlockedBadgeIds": { "type": "array" },
+        "totalActivities": { "type": "integer" },
+        "activityCounts": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "uid",
+        "currentStreak",
+        "longestStreak",
+        "lastActiveDate",
+        "activeDates",
+        "unlockedBadgeIds",
+        "totalActivities",
+        "activityCounts",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile keyed by Firebase Auth UID."
+    },
+    "/students/{uid}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/SkillAssessment" },
+      "description": "Student-owned AI skill assessment documents."
+    },
+    "/students/{uid}/roadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/LearningRoadmap" },
+      "description": "Student-owned 30-day learning roadmaps."
+    },
+    "/students/{uid}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student-owned evaluated AI quiz attempts."
+    },
+    "/students/{uid}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/StudentProgress" },
+      "description": "Student-owned progress summary snapshot."
+    },
+    "/students/{uid}/careers/{careerBatchId}": {
+      "schema": { "$ref": "#/entities/CareerRecommendationBatch" },
+      "description": "Student-owned AI career recommendations."
+    },
+    "/students/{uid}/codingSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/CodingSession" },
+      "description": "Student-owned AI Coding Mentor analysis history."
+    },
+    "/students/{uid}/projects/{projectBatchId}": {
+      "schema": { "$ref": "#/entities/ProjectIdeaBatch" },
+      "description": "Student-owned AI generated project ideas."
+    },
+    "/students/{uid}/interviews/{interviewId}": {
+      "schema": { "$ref": "#/entities/MockInterviewSession" },
+      "description": "Student-owned evaluated mock interview sessions."
+    },
+    "/students/{uid}/englishSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/EnglishCoachSession" },
+      "description": "Student-owned English Communication Coach sessions."
+    },
+    "/students/{uid}/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/StudentAchievements" },
+      "description": "Student-owned learning streaks, milestones, and unlocked badges."
+    }
+  }
+}
